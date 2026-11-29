@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<base href="./首页改版预览/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>散场以后｜环人广观剧指南</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fafafa;color:#292929;font-family:"Microsoft YaHei",sans-serif}
+header{background:white;border-bottom:1px solid #eee;padding:20px 6%;font-size:22px;font-weight:bold}
+header span{color:#df4361}
+main{max-width:1150px;margin:auto;padding:36px 22px}
+.eyebrow{color:#df4361}
+h1{font-size:clamp(28px,5vw,44px);margin:14px 0}
+.intro,.muted{color:#707070;line-height:1.8}
+.controls{margin:28px 0}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+button,input{font:inherit}
+button{cursor:pointer}
+.tabs button,.more{border:1px solid #ddd;background:white;border-radius:24px;padding:11px 19px;color:#444}
+.tabs button.active{background:#df4361;color:white;border-color:#df4361}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #333;outline-offset:3px}
+input{width:100%;padding:15px 18px;border:1px solid #ddd;border-radius:12px;background:white}
+.summary{margin:20px 0;color:#666}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{border:1px solid #eee;background:white;border-radius:18px;padding:22px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;color:inherit;min-height:190px}
+.card:hover{border-color:#df4361;box-shadow:0 6px 22px #00000008}
+.tag{font-size:14px;color:#b92d48;background:#fff0f3;border-radius:6px;padding:5px 9px}
+.card h2{font-size:19px;line-height:1.5;margin:15px 0 10px}
+.card p{font-size:15px;color:#777;line-height:1.7;margin:0}
+.detail-link{color:#c93150;font-size:14px;margin-top:auto;padding-top:18px}
+.empty{padding:35px;background:white;border-radius:16px;line-height:1.8}
+.more{display:block;margin:28px auto}
+footer{margin:35px 0;color:#777;font-size:14px;line-height:1.9}
+dialog{width:min(600px,92vw);border:0;border-radius:20px;padding:28px;max-height:85vh;overflow:auto}
+dialog::backdrop{background:#0007}
+.close{float:right;border:0;background:#f1f1f1;border-radius:50%;width:36px;height:36px;font-size:22px}
+dialog h2{padding-right:40px;line-height:1.5}
+dl{line-height:1.8}
+dt{font-weight:bold;margin-top:16px}
+dd{margin:4px 0;color:#666;overflow-wrap:anywhere}
+.navlink{display:inline-block;background:#df4361;color:white;text-decoration:none;padding:12px 20px;border-radius:10px;margin-top:14px}
+.related{display:block;width:100%;text-align:left;padding:13px 0;border:0;border-bottom:1px solid #eee;background:white;line-height:1.6;color:#444}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){main{padding:28px 16px}.grid{gap:10px}.card{padding:15px;min-height:210px}.card h2{font-size:17px}.tabs{gap:8px}.tabs button{padding:10px 14px}}
+
+[hidden]{display:none!important}
+body{font-family:"PingFang SC","MiSans","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+header{position:relative;z-index:1}
+body:has(#home-view:not([hidden])) header{background:#21191d;color:#fff7f2;border:0}
+body:has(#home-view:not([hidden])) header span{color:#ff9ba8}
+#home-view{position:relative;min-height:calc(100svh - 68px);color:#fff8f2;background:linear-gradient(90deg,rgba(29,21,25,.95),rgba(29,21,25,.60) 58%,rgba(29,21,25,.25)),#34262d;display:flex;align-items:center;padding:76px 6% 100px}
+.home-copy{width:min(650px,100%)}
+.home-copy p{color:#f5bac3;margin:0 0 14px;font-weight:600}
+.home-copy h1{font-size:clamp(36px,6vw,76px);letter-spacing:-.05em;line-height:1.08;margin:0 0 34px;max-width:9em}
+.need-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:600px}
+.need-grid a{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff7f1;color:#392730;border-radius:18px;padding:18px 14px;font-size:clamp(16px,2vw,21px);font-weight:700;text-decoration:none}
+.need-grid a:hover{background:#ffe1e4}
+.need-grid span{color:#a13a53}
+#results-view h1{margin:16px 0 0}
+.home-back{color:#992d47;font-weight:700}
+@media(max-width:480px){#home-view{background-position:58% center;padding-block:54px 68px}.need-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#home-view{background:#16131a;isolation:isolate;overflow:hidden}
+.home-stage{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.home-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;visibility:hidden}
+.home-stage img.is-visible{visibility:visible}
+.home-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,10,17,.85),rgba(13,10,17,.59) 40%,rgba(13,10,17,.10) 90%),linear-gradient(0deg,rgba(13,10,17,.44),transparent 35%)}
+.stage-toggle{position:absolute;right:6%;bottom:16px;padding:9px 14px;border:1px solid #fff8;border-radius:99px;background:#151019c7;color:white;font:inherit;font-size:13px}
+@media(max-width:480px){.home-stage img{object-position:57% center}.home-stage::after{background:rgba(13,10,17,.56)}}
+
+.home-copy #home-title{font-family:"ZCOOL KuaiLe","YouYuan","Microsoft YaHei",sans-serif;font-size:clamp(36px,6vw,78px);font-weight:400;color:#ffe2ca;letter-spacing:.005em;line-height:1.16;max-width:none;text-shadow:0 3px 14px #13080cb0}
+#home-title span{display:block;width:max-content;max-width:100%;transform:rotate(-1.25deg);transform-origin:left center}
+#home-title span+span{transform:rotate(.45deg)}
+:root{--title-cream:#ffe2ca;--poster-blue:#aee5ff;--poster-font:"ZCOOL KuaiLe","YouYuan","Microsoft YaHei",sans-serif}
+header{font-family:var(--poster-font);font-weight:400;font-size:clamp(18px,2.4vw,27px)}
+body:has(#home-view:not([hidden])) header,body:has(#home-view:not([hidden])) header span{color:var(--title-cream)}
+.home-copy{width:min(780px,100%)}
+.home-copy p{font-family:var(--poster-font);font-size:clamp(18px,2vw,28px);font-weight:400;color:#d9baa4;margin:0 0 20px;text-shadow:0 2px 12px #13080c}
+.home-copy #home-title{font-size:clamp(42px,7.1vw,100px);color:var(--title-cream);margin-bottom:40px}
+.need-grid{max-width:690px;gap:12px}
+.need-grid a{min-height:64px;gap:8px;padding:5px 6px 5px clamp(12px,1.4vw,19px);border:2px solid var(--title-cream);border-radius:999px;background:transparent;color:var(--title-cream);text-shadow:0 1px 6px #13080c}
+.need-grid a:hover,.need-grid a:focus-visible{background:#ffe2ca24;outline-color:var(--poster-blue)}
+@media(max-width:480px){.home-copy #home-title{font-size:clamp(38px,10.8vw,50px);margin-bottom:28px}.need-grid a{min-height:49px;font-size:clamp(14px,4vw,17px)}}
+body{isolation:isolate;background:#16131a}
+.home-stage{position:fixed;overflow:hidden}
+#home-view{background:transparent}
+#results-view{background:#fafafaf2;border-radius:20px;margin:24px auto 68px}
+.stage-toggle{position:fixed;z-index:10}
+.home-copy{width:min(100%,712px);margin-inline:auto;transform:translateY(4vh)}
+.home-copy #home-title{position:relative;width:max-content;max-width:100%;margin:0 auto clamp(28px,5vw,70px);text-align:center;font-size:clamp(34px,6.5vw,96px)}
+#home-title span{width:auto;transform:rotate(-1.25deg);transform-origin:center}
+#home-title span+span{transform:rotate(.45deg)}
+.home-doodle{position:absolute;pointer-events:none;overflow:visible;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.home-doodle--rays{width:12%;left:41%;bottom:98%}
+.home-doodle--star{width:12%;right:1%;top:3%}
+.home-doodle--ticket{width:12%;left:-11%;top:42%;transform:rotate(-16deg)}
+.home-doodle--underline{width:64%;right:0;bottom:-9%}
+.need-grid{display:grid;width:100%;max-width:700px;margin-inline:auto;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,3vw,42px) clamp(12px,3vw,48px)}
+.need-grid a{grid-column:span 2;min-height:clamp(42px,4vw,58px);font-size:clamp(13px,1.45vw,20px);padding-left:15px}
+.need-grid a:nth-child(4){grid-column:2 / span 2}
+.need-arrow.arrow-disk{--arrow-disk-size:clamp(23px,3vw,42px)}
+@media(max-width:560px){.home-copy{transform:none}.home-copy #home-title{font-size:clamp(30px,9vw,48px)}.need-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.need-grid a,.need-grid a:nth-child(4){grid-column:auto}.need-grid a:last-child{grid-column:1 / -1;justify-self:center;width:calc((100% - 12px)/2)}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&amp;display=swap&amp;text=%E4%B8%80%E5%9C%BA%E5%A5%BD%E6%88%8F%EF%BC%8C%E4%B8%80%E4%BB%BD%E5%91%A8%E8%BE%B9%E6%8C%87%E5%8D%97%E4%B8%8A%E6%B5%B7%20%C2%B7%20%E4%BA%BA%E6%B0%91%E5%B9%BF%E5%9C%BA%E5%91%A8%E8%BE%B9%E6%95%A3%E5%9C%BA%E4%BB%A5%E5%90%8E%E7%8E%AF%E4%BA%BA%E5%B9%BF%E8%A7%82%E5%89%A7%E6%8C%87%E5%8D%97">
+<link rel="stylesheet" href="guide-controls.css">
+</head>
+<body>
+  <div class="home-stage" aria-hidden="true">
+<img class="is-visible" src="stage-photos/stage-1.png" alt="" fetchpriority="high">
+<img data-src="stage-photos/stage-2.png" alt="">
+<img data-src="stage-photos/stage-3.png" alt="">
+<img data-src="stage-photos/stage-4.png" alt="">
+<img data-src="stage-photos/stage-5.png" alt="">
+<img data-src="stage-photos/stage-6.png" alt="">
+<img data-src="stage-photos/stage-7.png" alt="">
+</div>
+<header><span>散场以后</span> · 环人广观剧指南</header>
+<section id="home-view" aria-labelledby="home-title">
+
+<div class="home-copy">
+    <h1 id="home-title">
+      <span>一场好戏，</span><span>一份周边指南</span>
+      <svg class="home-doodle home-doodle--rays" viewBox="0 0 66 58" aria-hidden="true"><path stroke-width="4" d="M6 47l20 10M26 17q7 16 15 23M59 4l-3 26"/></svg>
+      <svg class="home-doodle home-doodle--star" viewBox="0 0 62 56" aria-hidden="true"><path stroke-width="3.5" d="M23 4C24 17 29 22 44 24C30 27 26 32 24 46C21 33 17 29 3 26C17 22 21 17 23 4ZM52 37l-1 15m-7-8 14 2"/></svg>
+      <svg class="home-doodle home-doodle--ticket" viewBox="0 0 80 58" aria-hidden="true"><path stroke-width="3" d="M12 19l52-6 2 10c-8 2-7 10 1 11l1 10-53 6-1-11c8-2 7-10-1-11z M49 18l1 5m1 6 1 5m1 6 1 4 M27 25l2 5 6 1-5 3-1 6-4-4-6 1 3-5-3-5z"/></svg>
+      <svg class="home-doodle home-doodle--underline" viewBox="0 0 340 16" aria-hidden="true"><path stroke-width="3.5" d="M3 7C77 1 166 6 238 10Q308 17 337 10"/></svg>
+    </h1>
+    <nav class="need-grid" aria-label="按需求找去处">
+      <a href="../三地餐饮地图预览.html">我要吃饭<span class="need-arrow" aria-hidden="true"></span></a>
+      <a href="../三地住宿地图预览.html">我要住宿<span class="need-arrow" aria-hidden="true"></span></a>
+      <a href="../三地休息地图预览.html">我要休息<span class="need-arrow" aria-hidden="true"></span></a>
+      <a href="../三地便利店地图预览.html">我要买东西<span class="need-arrow" aria-hidden="true"></span></a>
+      <a href="../三地花店地图预览.html">我要订花<span class="need-arrow" aria-hidden="true"></span></a>
+    </nav>
+  </div>
+  
+</section>
+<main id="results-view" hidden>
+<a class="home-back" href="#">← 返回首页</a>
+<h1 id="need-title" tabindex="-1"></h1>
+<p id="need-note" class="muted" hidden></p>
+<div class="controls">
+<div class="tabs" id="areas" aria-label="观剧区域">
+<button data-area="大世界" class="active" aria-pressed="true">大世界</button>
+<button data-area="亚洲大厦" aria-pressed="false">亚洲大厦</button>
+<button data-area="第一百货" aria-pressed="false">第一百货</button>
+</div>
+<input id="search" type="search" placeholder="搜索店名、地址或餐饮类型" aria-label="搜索店铺">
+</div>
+
+<p id="summary" class="summary" role="status">正在读取店铺数据……</p>
+<div id="list" class="grid"></div>
+<button id="more" class="more" hidden>再看一些店铺</button>
+
+<footer>
+目前接入大世界、亚洲大厦和第一百货。<br>
+数据来自用户提供的店铺采集资料，尚未逐店核验。营业状态、价格和营业时间以商家实际信息为准。<br>
+步行范围来自GIS路网分析；按服务区面筛选，不代表逐店精确步行距离。
+</footer>
+</main>
+
+<dialog id="detail" aria-labelledby="detail-title">
+<button class="close" id="close" aria-label="关闭详情">×</button>
+<h2 id="detail-title"></h2>
+<div id="detail-body"></div>
+</dialog>
+
+<script>
+let shops=[];
+const regionShops={};
+const regionErrors={};
+const areaPrefixes={"大世界":"dashijie","亚洲大厦":"asia","第一百货":"firstdept"};
+const supportedAreas=Object.keys(areaPrefixes);
+let area="大世界";
+let category="全部";
+let currentNeed="";
+let limit=24;
+let loaded=false;
+let failed=false;
+
+const list=document.getElementById("list");
+const summary=document.getElementById("summary");
+const more=document.getElementById("more");
+const search=document.getElementById("search");
+const dialog=document.getElementById("detail");
+
+function element(tag,text,className){
+  const node=document.createElement(tag);
+  if(text!==undefined) node.textContent=text;
+  if(className) node.className=className;
+  return node;
+}
+
+let walkingDistance = 0;
+let walkingFeatures = [];
+
+function ringContains(point, ring) {
+  const [x,y] = point;
+  let inside = false;
+  for (let i=0,j=ring.length-1;i<ring.length;j=i++) {
+    const [ax,ay]=ring[j], [bx,by]=ring[i];
+    const cross=(x-ax)*(by-ay)-(y-ay)*(bx-ax);
+    if (Math.abs(cross)<1e-12 && x>=Math.min(ax,bx)-1e-12 && x<=Math.max(ax,bx)+1e-12
+        && y>=Math.min(ay,by)-1e-12 && y<=Math.max(ay,by)+1e-12) return true;
+    if ((ay>y)!==(by>y) && x<(bx-ax)*(y-ay)/(by-ay)+ax) inside=!inside;
+  }
+  return inside;
+}
+function polygonContains(point, rings) {
+  return rings.length>0 && ringContains(point,rings[0])
+    && !rings.slice(1).some(ring=>ringContains(point,ring));
+}
+function withinWalkingArea(shop) {
+  if (!walkingDistance) return true;
+  const point=shop.geometry?.coordinates;
+  if (shop.geometry?.type!=="Point" || !Array.isArray(point)
+      || !point.slice(0,2).every(Number.isFinite)) return false;
+  return walkingFeatures.some(feature=>{
+    const g=feature.geometry;
+    return g.type==="Polygon" ? polygonContains(point,g.coordinates)
+      : g.type==="MultiPolygon" && g.coordinates.some(rings=>polygonContains(point,rings));
+  });
+}
+
+function filtered(){
+  const query=search.value.trim().toLowerCase();
+  return shops.filter(shop=>{
+    const p=shop.properties;
+    return shop.properties.area===area && withinWalkingArea(shop) && (category==="全部"||p.category===category)
+      && (currentNeed!=="rest" || /咖啡|茶馆/.test(p.originalType || ""))
+      && [p.name,p.address,p.originalType].join(" ").toLowerCase().includes(query);
+  });
+}
+
+function render(){
+  list.replaceChildren();
+  more.hidden=true;
+
+  if(!supportedAreas.includes(area)){
+    summary.textContent=area+"周边数据待接入";
+    list.append(element("p","这个区域的店铺尚未录入，可以先切回大世界浏览。","empty"));
+    return;
+  }
+  if(regionErrors[area]){
+    summary.textContent="数据读取失败";
+    list.append(element("p","请确认当前区域的店铺数据文件与 index.html 在仓库同一层，然后刷新页面。","empty"));
+    return;
+  }
+  if(!loaded){
+    summary.textContent="正在读取店铺数据……";
+    return;
+  }
+
+  const results=filtered();
+  summary.textContent=area+" · "+(walkingDistance ? walkingDistance+"米服务区内 · " : "")+category+" · 找到 "+results.length+" 家，已显示 "+Math.min(limit,results.length)+" 家";
+
+  if(!results.length){
+    list.append(element("p","没有找到匹配店铺，试试更短的关键词、切换场馆或放宽步行范围。","empty"));
+  }
+
+  results.slice(0,limit).forEach(shop=>{
+    const p=shop.properties;
+    const card=element("button",undefined,"card");
+    card.type="button";
+    card.append(
+      element("span",p.category,"tag"),
+      element("h2",p.name),
+      element("p",p.address||"地址待补充"),
+      element("span","查看店铺详情","detail-link")
+    );
+    card.addEventListener("click",()=>openDetail(shop));
+    list.append(card);
+  });
+  more.hidden=results.length<=limit;
+}
+
+function openDetail(shop){
+  const p=shop.properties;
+  document.getElementById("detail-title").textContent=p.name;
+  const body=document.getElementById("detail-body");
+  body.replaceChildren();
+
+  const dl=element("dl");
+  [
+    ["类别",p.category],
+    ["详细类型",p.originalType||"待补充"],
+    ["地址",p.address||"待补充"],
+    ["营业时间",p.openingHours||"暂未收录，请向商家确认"],
+    ["价格信息（原表，供参考）",p.price==null?"暂未收录":String(p.price)],
+    ["核验备注",p.verificationNote||"尚未逐店核验，营业情况请向商家确认"]
+  ].forEach(([label,value])=>{
+    dl.append(element("dt",label),element("dd",value));
+  });
+  body.append(dl);
+
+  const link=element("a","在高德地图搜索店铺","navlink");
+  link.href="https://uri.amap.com/search?keyword="+
+    encodeURIComponent(p.name+" "+(p.address||""))+
+    "&city=上海&view=map";
+  link.target="_blank";
+  link.rel="noopener noreferrer";
+  body.append(link);
+
+  body.append(element("h3","同类店铺，也可以看看"));
+  body.append(element("p","按同类数据顺序展示，尚未按距离或口碑排序。","muted"));
+
+  shops.filter(item=>item.properties.area===area && withinWalkingArea(item) && item.properties.category===p.category
+    &&item.properties.id!==p.id).slice(0,3).forEach(item=>{
+      const button=element("button",item.properties.name,"related");
+      button.type="button";
+      button.addEventListener("click",()=>openDetail(item));
+      body.append(button);
+    });
+
+  if(!dialog.open) dialog.showModal();
+  dialog.scrollTop=0;
+}
+
+document.querySelectorAll("[data-area]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    area=button.dataset.area;
+    walkingDistance=0;walkingFeatures=[];
+    limit=24;
+    document.querySelectorAll("[data-area]").forEach(item=>{
+      const active=item===button;
+      item.classList.toggle("active",active);
+      item.setAttribute("aria-pressed",String(active));
+    });
+    render();
+  });
+});
+
+search.addEventListener("input",()=>{limit=24;render()});
+more.addEventListener("click",()=>{limit+=24;render()});
+document.getElementById("close").addEventListener("click",()=>dialog.close());
+
+async function load(){
+  await Promise.all(supportedAreas.map(async name=>{
+    try {
+      const file=areaPrefixes[name]+"-shops.geojson";
+      const response=await fetch("./"+file);
+      if(!response.ok) throw Error(file);
+      const data=await response.json();
+      if(!Array.isArray(data.features)) throw Error("格式错误");
+      regionShops[name]=data.features.filter(f=>f.properties?.name).map(f=>({...f,properties:{...f.properties,area:name}}));
+    } catch(error) {regionErrors[name]=true;regionShops[name]=[];}
+  }));
+  shops=Object.values(regionShops).flat();loaded=true;render();
+}
+load();
+</script>
+<!-- 周边店铺地图 -->
+<script src="https://webapi.amap.com/loader.js"></script>
+<script>
+window._AMapSecurityConfig={securityJsCode:window.siteMapConfig?.securityJsCode};
+const mapSection=element("section");mapSection.style.margin="24px 0";
+mapSection.innerHTML='<h2>周边地图</h2><p id="map-status" class="muted" role="status">正在加载地图……</p><div id="shop-map" aria-label="周边店铺地图" style="height:440px;width:100%;border-radius:18px;overflow:hidden;background:#eee"></div>';
+document.querySelector(".controls").after(mapSection);
+const mapButtons=element("div",undefined,"tabs");mapButtons.style.marginTop="18px";
+const buildingButton=element("button","查看建筑","more"),entranceButton=element("button","查看出入口","more");
+for(const b of [buildingButton,entranceButton]){b.type="button";b.style.margin="0";mapButtons.append(b);}mapSection.append(mapButtons);
+const panel=element("div");panel.style.margin="20px 0";
+const walkingTitle=element("p"),walkingControls=element("div",undefined,"tabs"),walkingNote=element("p",undefined,"muted");
+walkingTitle.style.fontWeight="bold";panel.append(walkingTitle,walkingControls,walkingNote);mapSection.append(panel);
+let guideMap,guideAMap,guideMarkers=[],siteOverlays=[],buildingOverlays=[],entranceOverlays=[],serviceOverlays=[],overlayArea=null;
+const spatialData={};
+function polygonOverlays(features,style){
+  return features.flatMap(f=>{
+    const g=f.geometry,paths=g.type==="Polygon"?[g.coordinates]:g.type==="MultiPolygon"?g.coordinates:[];
+    return paths.map(path=>new guideAMap.Polygon({path,...style}));
+  });
+}
+function updateSiteOverlays(){
+  if(!guideMap)return;
+  if(overlayArea===area)return;
+  guideMap.remove([...siteOverlays,...serviceOverlays]);siteOverlays=[];serviceOverlays=[];buildingOverlays=[];entranceOverlays=[];
+  overlayArea=area;
+  const data=spatialData[area];
+  walkingTitle.textContent="从"+area+"入口出发的步行距离范围";
+  buildingButton.textContent="查看"+area+"建筑";entranceButton.textContent="查看"+area+"出入口";
+  buildingButton.disabled=!data?.building;entranceButton.disabled=!data?.entrances;
+  walkingControls.querySelectorAll("button").forEach(b=>{b.disabled=Number(b.dataset.distance)>0&&!data?.service;b.classList.toggle("active",Number(b.dataset.distance)===0);b.setAttribute("aria-pressed",String(Number(b.dataset.distance)===0));});
+  walkingNote.textContent=supportedAreas.includes(area)?(data?.service?"选择步行距离，可同步筛选地图和列表。按服务区面筛选，逐店步行距离以实际路线为准。":"步行范围正在加载；若加载失败，请检查服务区文件是否上传。"):"该区域数据待接入。";
+  if(!data)return;
+  buildingOverlays=polygonOverlays(data.building?.features||[],{strokeColor:"#df4361",strokeWeight:3,fillColor:"#df4361",fillOpacity:0.25,zIndex:40});
+  entranceOverlays=(data.entrances?.features||[]).filter(f=>f.geometry.type==="Point").map((f,i)=>{
+    const label=element("div","入口"+(i+1));label.style.cssText="background:#087f5b;color:white;padding:7px 10px;border:2px solid white;border-radius:8px;white-space:nowrap;box-shadow:0 2px 8px #0003";
+    const marker=new guideAMap.Marker({position:f.geometry.coordinates,content:label,anchor:"bottom-center",title:area+"入口"+(i+1),zIndex:200});
+    const name=area;
+    marker.on("click",()=>{const content=element("div");content.append(element("strong",name+"入口"+(i+1)),element("p","用户提供的入口位置，观演用途及开放情况待核实。"));new guideAMap.InfoWindow({content,offset:new guideAMap.Pixel(0,-35)}).open(guideMap,f.geometry.coordinates);});return marker;
+  });
+  siteOverlays=[...buildingOverlays,...entranceOverlays];guideMap.add(siteOverlays);
+}
+function updateGuideMap(){
+  if(!guideMap)return;
+  updateSiteOverlays();guideMap.remove(guideMarkers);guideMarkers=[];
+  const status=document.getElementById("map-status");
+  if(!supportedAreas.includes(area)){status.textContent=area+"数据待接入。";return;}
+  if(regionErrors[area]){status.textContent=area+"店铺数据读取失败，请检查文件是否上传。";return;}
+  if(!loaded){status.textContent="正在读取店铺数据……";return;}
+  filtered().slice(0,limit).forEach(shop=>{
+    const coords=shop.geometry?.coordinates;
+    if(shop.geometry?.type!=="Point"||!Array.isArray(coords)||!coords.every(Number.isFinite))return;
+    const marker=new guideAMap.Marker({position:coords,title:shop.properties.name});marker.on("click",()=>openDetail(shop));guideMarkers.push(marker);
+  });
+  guideMap.add(guideMarkers);
+  if(!walkingDistance&&guideMarkers.length)guideMap.setFitView(guideMarkers);
+  status.textContent=area+" · 地图展示当前列表中的 "+guideMarkers.length+" 家店铺，点击标记查看详情。坐标位置待实地核对。";
+}
+for(const distance of [0,300,500,1000]){
+  const button=element("button",distance?distance+"米":"隐藏范围");button.type="button";button.dataset.distance=String(distance);walkingControls.append(button);
+  button.addEventListener("click",()=>{
+    if(!guideMap)return;
+    const features=distance?(spatialData[area]?.service?.features||[]).filter(f=>Number(f.properties.ToBreak)===distance):[];
+    if(distance&&!features.length){walkingNote.textContent="这一距离的服务区尚未加载成功。";return;}
+    guideMap.remove(serviceOverlays);serviceOverlays=[];walkingDistance=distance;walkingFeatures=features;limit=24;render();
+    const areaStyle = {strokeColor:"#3285ad",strokeWeight:2,fillColor:"#51b5dc",fillOpacity:0.18,zIndex:10,bubble:true};
+    serviceOverlays = polygonOverlays(features,areaStyle);
+    guideMap.add(serviceOverlays);
+    walkingControls.querySelectorAll("button").forEach(b=>{b.classList.toggle("active",b===button);b.setAttribute("aria-pressed",String(b===button));});
+    walkingNote.textContent=distance?distance+"米累计步行服务区内找到 "+filtered().length+" 家匹配店铺。按服务区面筛选，逐店步行距离以实际路线为准。":"已取消距离筛选，显示符合类别和搜索条件的全部店铺。";
+    if(serviceOverlays.length)guideMap.setFitView(serviceOverlays);
+  });
+}
+buildingButton.addEventListener("click",()=>{if(buildingOverlays.length)guideMap.setFitView(buildingOverlays);});
+entranceButton.addEventListener("click",()=>{if(entranceOverlays.length)guideMap.setFitView(entranceOverlays);});
+const renderWithoutMap=render;render=function(){renderWithoutMap();updateGuideMap();if(walkingDistance)walkingNote.textContent=walkingDistance+"米累计步行服务区内找到 "+filtered().length+" 家匹配店铺。按服务区面筛选，逐店步行距离以实际路线为准。";};
+function initializeGuideMap(){
+if (!window.AMapLoader) {
+  document.getElementById("map-status").textContent="地图暂时无法加载，仍可浏览店铺列表。";
+  return;
+}
+AMapLoader.load({key:window.siteMapConfig?.key,version:"2.0",plugins:["AMap.Scale","AMap.ToolBar"]}).then(async AMap=>{
+  guideAMap=AMap;guideMap=new AMap.Map("shop-map",{zoom:14,center:[121.48,31.23],viewMode:"2D"});guideMap.addControl(new AMap.Scale());guideMap.addControl(new AMap.ToolBar());updateGuideMap();
+  await Promise.all(supportedAreas.map(async name=>{
+    const prefix=areaPrefixes[name];spatialData[name]={};
+    await Promise.all([["building","building"],["entrances","entrances"],["service","service-areas"]].map(async([kind,suffix])=>{
+      try{const response=await fetch("./"+prefix+"-"+suffix+"-amap.json?v="+(prefix==="asia" && kind==="service" ? "asia-block-1" : "asia1"),{cache:"no-cache"});if(!response.ok)throw Error(suffix);const data=await response.json();if(!Array.isArray(data.features))throw Error("格式错误");spatialData[name][kind]=data;}catch(error){console.error(name+suffix+"读取失败",error);}
+    }));
+    if(area===name){overlayArea=null;updateGuideMap();}
+  }));
+}).catch(error=>{document.getElementById("map-status").textContent="地图加载失败，请刷新线上网页并检查高德配置。";console.error(error);});
+}
+
+const needs = {
+  eat: ["我要吃饭", "餐饮"],
+  stay: ["我要住宿", "住宿"],
+  rest: ["我要休息", "餐饮", "先显示咖啡馆和茶馆。免费座椅、公共休息区和店内座位情况待核验。"],
+  shop: ["我要买东西", "便利店", "现有数据覆盖周边便利店。"],
+  flower: ["我要订花", "花店", "可查看周边花店，订花及配送请向商家确认。"],
+};
+const homeView = document.getElementById("home-view");
+const resultsView = document.getElementById("results-view");
+let mapStarted = false;
+
+function showCurrentNeed(moveFocus = false) {
+  const key = window.location.hash.slice(1);
+  const need = Object.hasOwn(needs, key) ? needs[key] : null;
+  homeView.hidden = Boolean(need);
+  resultsView.hidden = !need;
+  if (!need) {
+    if (moveFocus) {
+      homeView.querySelector(".need-grid a").focus({preventScroll:true});
+      window.scrollTo(0, 0);
+    }
+    return;
+  }
+  currentNeed = key;
+  category = need[1];
+  search.value = "";
+  limit = 24;
+  const heading = document.getElementById("need-title");
+  heading.textContent = need[0];
+  const note = document.getElementById("need-note");
+  note.textContent = need[2] || "";
+  note.hidden = !need[2];
+  if (key === "rest") search.placeholder = "搜索咖啡馆、茶馆或地址";
+  else search.placeholder = "搜索店名、地址或类型";
+  if (!mapStarted) {
+    mapStarted = true;
+    initializeGuideMap();
+  }
+  render();
+  if (moveFocus) {
+    heading.focus({preventScroll:true});
+    window.scrollTo(0, 0);
+  }
+}
+window.addEventListener("hashchange", () => showCurrentNeed(true));
+showCurrentNeed();
+</script>
+<button class="stage-toggle" id="stage-toggle" type="button" hidden>暂停轮播</button>
+<script src="stage-carousel.js" defer></script>
+<script src="guide-arrow-motion.js" defer></script>
+</body>
+</html>
